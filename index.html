@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IR for Multilingual LLM Data Curation</title>
+    <meta
+      name="description"
+      content="A project proposal for Uppsala University, AI Sweden, and OpenEuroLLM on Information Retrieval for multilingual LLM data curation."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-noise"></div>
+        <div class="hero-topline">
+          <div class="logo-strip" aria-label="Project partners">
+            <img src="./assets/uppsala-university.png" alt="Uppsala University" />
+            <img src="./assets/ai-sweden.png" alt="AI Sweden" />
+            <img src="./assets/openeurollm.png" alt="OpenEuroLLM" />
+          </div>
+          <div class="hero-kicker">Project Proposal</div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Information Retrieval course project</p>
+            <h1>Information Retrieval for Multilingual LLM Data Curation</h1>
+            <p class="lede">
+              A four-week umbrella project on how to remove low-quality data, reduce redundancy,
+              assess document value, and improve multilingual pretraining datasets for European
+              LLMs.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="./ir-data-curation-project-proposal.pdf"
+                >Download PDF</a
+              >
+              <a class="button button-secondary" href="#scope">Explore scope</a>
+            </div>
+
+            <div class="signal-row">
+              <span>low-quality filtering</span>
+              <span>deduplication</span>
+              <span>quality assessment</span>
+              <span>diversity and coverage</span>
+              <span>contamination checks</span>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <div class="side-card">
+              <span class="side-label">Practical model</span>
+              <h2>Students design the methods. Researchers run the heavy jobs.</h2>
+              <p>
+                The project mirrors a realistic research workflow: students frame the IR problem,
+                propose signals and methods, and prepare cluster-ready experiments. Larger GPU or
+                HPC runs are executed by researchers, and the outputs come back to the groups for
+                analysis.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </header>
+
+      <main>
+        <section class="section intro-band">
+          <div>
+            <p class="section-label">Project idea</p>
+            <h2>Data curation as an Information Retrieval problem</h2>
+          </div>
+          <p class="section-text">
+            Instead of treating preprocessing as a purely technical cleaning step, this project
+            treats multilingual data curation as a set of IR tasks: retrieval, ranking, filtering,
+            clustering, source selection, duplicate detection, and evaluation. The shared question
+            is simple but consequential: which documents are actually worth keeping for multilingual
+            LLM pretraining?
+          </p>
+        </section>
+
+        <section class="section two-column" id="scope">
+          <div class="column-copy">
+            <p class="section-label">Core scope</p>
+            <h2>Broad enough for multiple sub-projects, focused enough to stay coherent</h2>
+            <p>
+              The umbrella topic is intentionally broad. “Data quality” covers more than one
+              criterion, so different groups can own different parts of the pipeline while still
+              contributing to one common research theme.
+            </p>
+          </div>
+
+          <div class="scope-list">
+            <div>
+              <h3>Remove low-value content</h3>
+              <p>Identify boilerplate, spam, thin content, weakly informative pages, and other low-quality documents.</p>
+            </div>
+            <div>
+              <h3>Reduce redundancy</h3>
+              <p>Study exact duplicates, fuzzy duplicates, and semantically overlapping content at scale.</p>
+            </div>
+            <div>
+              <h3>Assess document quality</h3>
+              <p>Design retrieval and ranking signals that estimate usefulness before expensive model training.</p>
+            </div>
+            <div>
+              <h3>Protect coverage and balance</h3>
+              <p>Balance quality against diversity, language coverage, source variety, and representativeness.</p>
+            </div>
+            <div>
+              <h3>Check contamination risk</h3>
+              <p>Detect benchmark overlap and other forms of unsuitable content before it reaches training.</p>
+            </div>
+            <div>
+              <h3>Compare curation strategies</h3>
+              <p>Measure which filtering, retrieval, and reranking choices best support multilingual pretraining.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section dark-panel">
+          <div class="dark-panel-copy">
+            <p class="section-label">IR framing</p>
+            <h2>Methods can include both classic and modern retrieval</h2>
+            <p>
+              Candidate approaches may include lexical retrieval, dense retrieval, reranking,
+              deduplication, weak supervision, clustering, source ranking, diversification, and
+              contamination matching. The main goal is not to use every method, but to make a clear
+              argument for which signals help estimate training value in multilingual corpora.
+            </p>
+          </div>
+
+          <div class="method-tags" aria-label="Example methods">
+            <span>BM25 and sparse retrieval</span>
+            <span>multilingual embeddings</span>
+            <span>quality-aware reranking</span>
+            <span>near-duplicate detection</span>
+            <span>semantic overlap checks</span>
+            <span>source and domain weighting</span>
+            <span>diversity-aware selection</span>
+            <span>benchmark contamination matching</span>
+          </div>
+        </section>
+
+        <section class="section timeline-section">
+          <div class="timeline-head">
+            <p class="section-label">Working model</p>
+            <h2>One pipeline, multiple groups, realistic infrastructure</h2>
+          </div>
+
+          <div class="timeline">
+            <article>
+              <span>1</span>
+              <h3>Frame the problem</h3>
+              <p>Choose one curation sub-problem, motivate it, and define baselines and evaluation criteria.</p>
+            </article>
+            <article>
+              <span>2</span>
+              <h3>Build the method</h3>
+              <p>Implement small-scale experiments and prepare scripts or configs for larger cluster runs.</p>
+            </article>
+            <article>
+              <span>3</span>
+              <h3>Run at scale</h3>
+              <p>Researchers execute larger jobs on the GPU or HPC infrastructure and return the outputs.</p>
+            </article>
+            <article>
+              <span>4</span>
+              <h3>Analyze and recommend</h3>
+              <p>Interpret results, compare alternatives, and propose improvements for the curation pipeline.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section deliverables">
+          <div class="deliverables-copy">
+            <p class="section-label">Expected outputs</p>
+            <h2>Every group contributes both methods and analysis</h2>
+          </div>
+
+          <ul>
+            <li>a focused problem statement and motivation</li>
+            <li>a baseline and at least one improved IR-based method</li>
+            <li>cluster-ready scripts or configurations for larger runs</li>
+            <li>evaluation, ablation, and error analysis</li>
+            <li>a final report, presentation, and recommendations for multilingual data curation</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Prepared for a four-week research project in Information Retrieval.</p>
+        <a href="./ir-data-curation-project-proposal.pdf">Open the proposal PDF</a>
+      </footer>
+    </div>
+  </body>
+</html>
