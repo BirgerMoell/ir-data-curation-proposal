@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training-Data Catalogue Search | IR Data Curation</title>
+    <meta
+      name="description"
+      content="A paper-ready Information Retrieval project proposal on searchable training-data operations across HPC systems."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="proposal-body">
+    <header class="proposal-header">
+      <nav class="proposal-nav" aria-label="Project navigation">
+        <a href="../">IR Data Curation</a>
+        <div class="proposal-nav-links">
+          <a href="./">All proposals</a>
+          <a href="../#scope">Scope</a>
+          <a href="../ir-data-curation-project-proposal.pdf">PDF</a>
+        </div>
+      </nav>
+
+      <div class="proposal-hero">
+        <div>
+          <p class="eyebrow">Proposal 06</p>
+          <h1>Training-data catalogue search across HPC systems</h1>
+          <p class="lede">
+            Build an operational search layer over dataset paths, versions, languages, licenses,
+            tokenization, decontamination, PII status and sample locations.
+          </p>
+        </div>
+        <aside class="proposal-meta">
+          <div>
+            <span>Primary IR task</span>
+            <strong>Metadata search and operational question answering</strong>
+          </div>
+          <div>
+            <span>Best metric</span>
+            <strong>Query success rate, nDCG@10, time-to-answer</strong>
+          </div>
+          <div>
+            <span>Likely data</span>
+            <strong>Catalogue entries, mock HPC paths, status records, checksums</strong>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="proposal-main">
+      <nav class="proposal-toc" aria-label="Page sections">
+        <a href="#motivation">Motivation</a>
+        <a href="#question">Research question</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#deliverable">Deliverables</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <article class="proposal-content">
+        <section id="motivation">
+          <p class="section-label">Motivation</p>
+          <h2>Training-data work fails when status is not retrievable</h2>
+          <p>
+            Large-scale data work is not only about text content. Teams need to know which dataset
+            version exists where, which shards were tokenized, which languages are complete, which
+            subsets were decontaminated, which files still need PII masking, and where samples or
+            checksums live. When this information is scattered across chat, spreadsheets, file paths
+            and repositories, people duplicate work and lose time.
+          </p>
+          <p>
+            This project treats training-data operations as an IR problem. The corpus is metadata:
+            paths, versions, licenses, status fields, owners, sample locations and processing logs.
+          </p>
+        </section>
+
+        <section id="question">
+          <p class="section-label">Research question</p>
+          <h2>Can search make data operations more reliable?</h2>
+          <p class="research-question">
+            Can a lightweight catalogue search system reduce ambiguity and duplicated work in
+            distributed training-data operations?
+          </p>
+          <h3>Hypothesis</h3>
+          <p>
+            A hybrid search system with structured fields, BM25 and optional semantic retrieval
+            will answer operational dataset questions more reliably than manual search over
+            spreadsheets, repository pages and chat logs.
+          </p>
+        </section>
+
+        <section id="data">
+          <p class="section-label">Data plan</p>
+          <h2>Create realistic operational metadata</h2>
+          <ul>
+            <li>Use public catalogue entries where possible.</li>
+            <li>Create mock or anonymized HPC records for dataset paths, versions and processing status.</li>
+            <li>Include fields for language, script, license, tokenization status, decontamination status, PII status, checksums and sample location.</li>
+            <li>Write a query set based on realistic needs, such as “which Finnish data is decontaminated?”</li>
+            <li>If real metadata is not available, create a synthetic but plausible benchmark from public dataset names and statuses.</li>
+          </ul>
+        </section>
+
+        <section id="method">
+          <p class="section-label">Method</p>
+          <h2>Build a search layer over operational records</h2>
+          <div class="method-grid">
+            <div>
+              <h3>Schema design</h3>
+              <p>
+                Define the minimum metadata needed to answer operational training-data questions
+                without reading chat threads or guessing directory names.
+              </p>
+            </div>
+            <div>
+              <h3>Structured filtering</h3>
+              <p>
+                Support exact filters for language, dataset, processing status, license, owner and
+                storage system.
+              </p>
+            </div>
+            <div>
+              <h3>Text retrieval</h3>
+              <p>
+                Use BM25 over names, descriptions, notes and logs so users can search in natural
+                operational language.
+              </p>
+            </div>
+            <div>
+              <h3>Hybrid retrieval</h3>
+              <p>
+                Add embeddings for fuzzy queries such as “ready for training” or “missing privacy
+                masking,” then combine with structured constraints.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="evaluation">
+          <p class="section-label">Evaluation</p>
+          <h2>Measure whether users can answer real questions</h2>
+          <ul>
+            <li>Query success rate on a judged operational query set.</li>
+            <li>nDCG@10 over ranked metadata records.</li>
+            <li>Time-to-answer compared with browsing a spreadsheet or static catalogue.</li>
+            <li>Error analysis: missing metadata, stale paths, ambiguous names, duplicate records.</li>
+            <li>Optional small user study with classmates acting as data operators.</li>
+          </ul>
+        </section>
+
+        <section id="deliverable">
+          <p class="section-label">Expected contribution</p>
+          <h2>A schema and prototype for searchable data operations</h2>
+          <p>
+            The final paper should deliver a metadata schema, a small search prototype, a query set
+            and evaluation results. A strong version will show exactly which fields are necessary
+            for data-operation search and which questions remain hard because the metadata does not
+            exist.
+          </p>
+        </section>
+
+        <section id="sources">
+          <p class="section-label">Citations</p>
+          <h2>Relevant sources</h2>
+          <ul class="citation-list">
+            <li>
+              OpenEuroLLM goals around accessible datasets, benchmarks and transparent recipes.
+              <a href="https://openeurollm.eu/">OpenEuroLLM</a>.
+            </li>
+            <li>
+              HPLT dataset format and multilingual corpus work.
+              <a href="https://hplt-project.org/datasets/v1.2">HPLT dataset page</a>.
+            </li>
+            <li>
+              Faiss for dense-vector similarity search.
+              <a href="https://faiss.ai/">Faiss documentation</a>.
+            </li>
+            <li>
+              Robertson and Zaragoza on BM25 and probabilistic relevance.
+              <a href="https://www.researchgate.net/publication/220613776_The_Probabilistic_Relevance_Framework_BM25_and_Beyond"
+                >BM25 and Beyond</a
+              >.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="proposal-footer">
+      <a href="./quality-ranking.html">Previous: Quality ranking</a>
+      <a href="./">Back to all proposals</a>
+    </footer>
+  </body>
+</html>

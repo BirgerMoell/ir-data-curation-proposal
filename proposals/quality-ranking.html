@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training-Data Quality Ranking | IR Data Curation</title>
+    <meta
+      name="description"
+      content="A paper-ready Information Retrieval project proposal on ranking multilingual LLM training documents using quality annotations."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="proposal-body">
+    <header class="proposal-header">
+      <nav class="proposal-nav" aria-label="Project navigation">
+        <a href="../">IR Data Curation</a>
+        <div class="proposal-nav-links">
+          <a href="./">All proposals</a>
+          <a href="../#scope">Scope</a>
+          <a href="../ir-data-curation-project-proposal.pdf">PDF</a>
+        </div>
+      </nav>
+
+      <div class="proposal-hero">
+        <div>
+          <p class="eyebrow">Proposal 05</p>
+          <h1>Training-data quality ranking with document annotations</h1>
+          <p class="lede">
+            Learn which document-level signals predict useful LLM training data and evaluate
+            ranking functions across languages, domains and quality labels.
+          </p>
+        </div>
+        <aside class="proposal-meta">
+          <div>
+            <span>Primary IR task</span>
+            <strong>Learning to rank documents for curation</strong>
+          </div>
+          <div>
+            <span>Best metric</span>
+            <strong>nDCG@k, precision@k, cross-language robustness</strong>
+          </div>
+          <div>
+            <span>Likely data</span>
+            <strong>Propella annotations, FineWeb-2, FinePDFs, HPLT samples</strong>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="proposal-main">
+      <nav class="proposal-toc" aria-label="Page sections">
+        <a href="#motivation">Motivation</a>
+        <a href="#question">Research question</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#deliverable">Deliverables</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <article class="proposal-content">
+        <section id="motivation">
+          <p class="section-label">Motivation</p>
+          <h2>Good data is not the same as more data</h2>
+          <p>
+            Modern LLM performance depends heavily on curation choices: filtering, deduplication,
+            domain balance, language coverage and quality selection. DCLM and FineWeb both show
+            that data design can substantially affect model performance and compute efficiency.
+            OpenEuroLLM has a direct need for methods that help rank and select multilingual
+            training documents before expensive training runs.
+          </p>
+          <p>
+            Propella annotations create a useful opportunity: document-level labels for content
+            integrity, quality, information density, educational value, safety, PII presence and
+            geographic relevance can be treated as ranking features for curation.
+          </p>
+        </section>
+
+        <section id="question">
+          <p class="section-label">Research question</p>
+          <h2>Which signals predict training-document usefulness?</h2>
+          <p class="research-question">
+            Which document-level signals best predict high-quality or useful training documents in
+            multilingual web corpora, and do those signals generalize across languages?
+          </p>
+          <h3>Hypothesis</h3>
+          <p>
+            A learned ranker using content quality, information density, educational value, safety,
+            language confidence and redundancy features will outperform simple heuristic filters.
+          </p>
+        </section>
+
+        <section id="data">
+          <p class="section-label">Data plan</p>
+          <h2>Use annotations as weak labels, then add human judgments</h2>
+          <ul>
+            <li>Use `openeurollm/propella-annotations` as the primary source of document-level quality signals.</li>
+            <li>Join annotations to accessible corpus samples when possible, such as FineWeb-2 or FinePDFs.</li>
+            <li>Create a smaller human-judged set where students rate whether a document should be kept, downweighted, or removed.</li>
+            <li>Include at least two languages to test whether features transfer beyond one language.</li>
+            <li>Consider a balanced sample across quality labels so the project is not dominated by obvious cases.</li>
+          </ul>
+        </section>
+
+        <section id="method">
+          <p class="section-label">Method</p>
+          <h2>Compare heuristics with ranking models</h2>
+          <div class="method-grid">
+            <div>
+              <h3>Feature engineering</h3>
+              <p>
+                Use content quality, information density, educational value, safety, PII presence,
+                language confidence, length and duplicate-cluster signals.
+              </p>
+            </div>
+            <div>
+              <h3>Heuristic baselines</h3>
+              <p>
+                Rank by one or two simple criteria, such as high educational value and safe content,
+                to establish interpretable baselines.
+              </p>
+            </div>
+            <div>
+              <h3>Learned rankers</h3>
+              <p>
+                Train logistic regression, gradient-boosted trees or a learning-to-rank model using
+                annotation-derived and human-derived labels.
+              </p>
+            </div>
+            <div>
+              <h3>Embedding features</h3>
+              <p>
+                Add cluster, topic or similarity features to estimate redundancy, domain and
+                document neighborhood quality.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="evaluation">
+          <p class="section-label">Evaluation</p>
+          <h2>Evaluate rankings, not just classifiers</h2>
+          <ul>
+            <li>nDCG@k against human relevance/quality judgments.</li>
+            <li>Precision@k for documents recommended to keep.</li>
+            <li>Agreement with Propella labels and where human judgments disagree.</li>
+            <li>Cross-language performance and robustness.</li>
+            <li>Error analysis of documents incorrectly promoted or removed.</li>
+            <li>Optional ablation: which feature families matter most?</li>
+          </ul>
+        </section>
+
+        <section id="deliverable">
+          <p class="section-label">Expected contribution</p>
+          <h2>A quality-ranking recipe for multilingual curation</h2>
+          <p>
+            The final paper should recommend which document-level signals are useful, which are
+            redundant, and how a practical OpenEuroLLM curation pipeline might combine quality,
+            safety, density and redundancy features.
+          </p>
+        </section>
+
+        <section id="sources">
+          <p class="section-label">Citations</p>
+          <h2>Relevant sources</h2>
+          <ul class="citation-list">
+            <li>
+              Propella annotations and paper citation.
+              <a href="https://huggingface.co/datasets/openeurollm/propella-annotations"
+                >Hugging Face</a
+              >.
+            </li>
+            <li>
+              DataComp-LM / DCLM.
+              <a href="https://huggingface.co/papers/2406.11794">arXiv:2406.11794</a>.
+            </li>
+            <li>
+              FineWeb dataset paper.
+              <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/370df50ccfdf8bde18f8f9c2d9151bda-Abstract-Datasets_and_Benchmarks_Track.html"
+                >NeurIPS 2024</a
+              >.
+            </li>
+            <li>
+              OpenEuroLLM-HPLT reference models as transparent cross-lingual comparison artifacts.
+              <a href="https://openeurollm.eu/blog/hplt-oellm-38-reference-models"
+                >OpenEuroLLM HPLT models</a
+              >.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="proposal-footer">
+      <a href="./source-overlap-novelty.html">Previous: Source overlap map</a>
+      <a href="./catalogue-search.html">Next: Catalogue search</a>
+    </footer>
+  </body>
+</html>

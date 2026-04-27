@@ -8,6 +8,7 @@
       name="description"
       content="A project proposal for Uppsala University, AI Sweden, and OpenEuroLLM on Information Retrieval for multilingual LLM data curation."
     />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -38,12 +39,14 @@
                 >Download PDF</a
               >
               <a class="button button-secondary" href="#scope">Explore scope</a>
+              <a class="button button-secondary" href="./proposals/">Project proposals</a>
             </div>
 
             <div class="signal-row">
               <span>low-quality filtering</span>
               <span>deduplication</span>
               <span>quality assessment</span>
+              <span>PII triage</span>
               <span>diversity and coverage</span>
               <span>contamination checks</span>
             </div>
@@ -115,6 +118,56 @@
               <h3>Compare curation strategies</h3>
               <p>Measure which filtering, retrieval, and reranking choices best support multilingual pretraining.</p>
             </div>
+          </div>
+        </section>
+
+        <section class="section proposal-menu" id="project-proposals">
+          <div class="proposal-menu-head">
+            <p class="section-label">Student project proposals</p>
+            <h2>Six paper-ready projects grounded in OpenEuroLLM WP3 needs</h2>
+            <p>
+              Each proposal is scoped as a scientific paper: a research question, testable
+              hypothesis, dataset plan, retrieval method, evaluation design, expected contribution,
+              and citations. The projects are designed for four weeks of student work while still
+              producing artifacts that could be useful to OpenEuroLLM training-data work.
+            </p>
+          </div>
+
+          <div class="proposal-links" aria-label="Detailed project proposals">
+            <a href="./proposals/multilingual-pii-triage.html">
+              <span>01</span>
+              <strong>Multilingual PII triage</strong>
+              <em>High-recall retrieval for privacy-sensitive passages across languages.</em>
+            </a>
+            <a href="./proposals/decontamination-audit.html">
+              <span>02</span>
+              <strong>Decontamination audit</strong>
+              <em>Detect benchmark leakage with exact, fuzzy and semantic matching.</em>
+            </a>
+            <a href="./proposals/dataset-candidate-radar.html">
+              <span>03</span>
+              <strong>Dataset candidate radar</strong>
+              <em>Search and rank new open European-language corpus candidates.</em>
+            </a>
+            <a href="./proposals/source-overlap-novelty.html">
+              <span>04</span>
+              <strong>Source overlap map</strong>
+              <em>Estimate novelty across HPLT, DCLM, Nemotron, FineWeb and related sources.</em>
+            </a>
+            <a href="./proposals/quality-ranking.html">
+              <span>05</span>
+              <strong>Quality ranking</strong>
+              <em>Use document annotations and IR ranking to select useful training text.</em>
+            </a>
+            <a href="./proposals/catalogue-search.html">
+              <span>06</span>
+              <strong>Catalogue search</strong>
+              <em>Make dataset paths, versions and processing status retrievable.</em>
+            </a>
+          </div>
+
+          <div class="proposal-menu-action">
+            <a class="button button-primary" href="./proposals/">Open the full proposal catalogue</a>
           </div>
         </section>
 

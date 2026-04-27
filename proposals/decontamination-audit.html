@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decontamination Audit | IR Data Curation</title>
+    <meta
+      name="description"
+      content="A paper-ready Information Retrieval project proposal on benchmark contamination audits for LLM training data."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="proposal-body">
+    <header class="proposal-header">
+      <nav class="proposal-nav" aria-label="Project navigation">
+        <a href="../">IR Data Curation</a>
+        <div class="proposal-nav-links">
+          <a href="./">All proposals</a>
+          <a href="../#scope">Scope</a>
+          <a href="../ir-data-curation-project-proposal.pdf">PDF</a>
+        </div>
+      </nav>
+
+      <div class="proposal-hero">
+        <div>
+          <p class="eyebrow">Proposal 02</p>
+          <h1>Decontamination audit for benchmarks and training data</h1>
+          <p class="lede">
+            Treat benchmark leakage as an IR task: benchmark items are queries, training documents
+            are the corpus, and contamination candidates are ranked results.
+          </p>
+        </div>
+        <aside class="proposal-meta">
+          <div>
+            <span>Primary IR task</span>
+            <strong>Duplicate and near-duplicate retrieval</strong>
+          </div>
+          <div>
+            <span>Best metric</span>
+            <strong>Recall@k, precision@k, nDCG@k, runtime</strong>
+          </div>
+          <div>
+            <span>Likely methods</span>
+            <strong>Exact match, MinHash, BM25, multilingual embeddings</strong>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="proposal-main">
+      <nav class="proposal-toc" aria-label="Page sections">
+        <a href="#motivation">Motivation</a>
+        <a href="#question">Research question</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#deliverable">Deliverables</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <article class="proposal-content">
+        <section id="motivation">
+          <p class="section-label">Motivation</p>
+          <h2>Evaluation is only meaningful if the answers were not in training</h2>
+          <p>
+            LLM benchmark scores can be inflated if examples, answers, or close variants appear in
+            the training corpus. This matters especially for open multilingual models that reuse web
+            data, benchmark repositories, translated examples and instruction data. Contamination
+            is not limited to exact copying; it can include shortened passages, translated versions,
+            paraphrases, answer lists, or template-derived questions.
+          </p>
+          <p>
+            Deduplication research shows that repeated and overlapping examples can affect
+            memorization and evaluation reliability. For OpenEuroLLM-style training data, students
+            can frame decontamination as retrieval: retrieve suspicious candidates, judge relevance,
+            and compare methods by detection quality and cost.
+          </p>
+        </section>
+
+        <section id="question">
+          <p class="section-label">Research question</p>
+          <h2>Which retrieval method catches which type of contamination?</h2>
+          <p class="research-question">
+            Which combination of exact, fuzzy, lexical and semantic retrieval methods best detects
+            benchmark contamination in multilingual training data under exact, partial, paraphrased
+            and translated overlap?
+          </p>
+          <h3>Hypothesis</h3>
+          <p>
+            Exact substring and MinHash methods will dominate literal and partial overlap, while
+            dense multilingual retrieval will recover more paraphrased or translated overlap at the
+            cost of lower precision and greater review burden.
+          </p>
+        </section>
+
+        <section id="data">
+          <p class="section-label">Data plan</p>
+          <h2>Build a controlled contamination testbed</h2>
+          <ul>
+            <li>Select one or more open benchmark sets relevant to multilingual evaluation.</li>
+            <li>Sample a public or mock training corpus from FineWeb-2, HPLT, DCLM-style data or another accessible source.</li>
+            <li>Create controlled contaminations by injecting exact, truncated, paraphrased and translated variants of benchmark items.</li>
+            <li>Keep a held-out list of injected pairs as ground truth.</li>
+            <li>Optionally add naturally occurring candidate matches discovered by retrieval and manually judged.</li>
+          </ul>
+        </section>
+
+        <section id="method">
+          <p class="section-label">Method</p>
+          <h2>Compare multiple candidate generators</h2>
+          <div class="method-grid">
+            <div>
+              <h3>Exact and substring matching</h3>
+              <p>
+                Detect literal overlap and long copied spans. This is the simplest baseline and
+                should be very precise when matches are found.
+              </p>
+            </div>
+            <div>
+              <h3>MinHash / LSH</h3>
+              <p>
+                Represent documents by shingle sets and retrieve approximate near-duplicates using
+                resemblance and containment-style matching.
+              </p>
+            </div>
+            <div>
+              <h3>BM25</h3>
+              <p>
+                Use benchmark examples as queries over a training-corpus index. This is a strong,
+                interpretable lexical baseline.
+              </p>
+            </div>
+            <div>
+              <h3>Dense retrieval</h3>
+              <p>
+                Use multilingual embeddings to retrieve candidates that preserve meaning despite
+                paraphrase or translation-like changes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="evaluation">
+          <p class="section-label">Evaluation</p>
+          <h2>Measure both detection and practicality</h2>
+          <ul>
+            <li>Recall@k for known injected contaminations.</li>
+            <li>Precision@k for manually judged candidate matches.</li>
+            <li>nDCG@k using graded labels: exact, partial, paraphrased, translated, unrelated.</li>
+            <li>Runtime, memory and index size.</li>
+            <li>Threshold sensitivity and per-language breakdown.</li>
+            <li>Error analysis of false negatives: what kind of contamination is invisible to each method?</li>
+          </ul>
+        </section>
+
+        <section id="deliverable">
+          <p class="section-label">Expected contribution</p>
+          <h2>A practical decontamination recipe</h2>
+          <p>
+            The final paper should recommend a decontamination strategy for a realistic
+            OpenEuroLLM-style setting: which methods to run first, which thresholds are reasonable,
+            where manual review is needed, and which contamination types remain difficult.
+          </p>
+        </section>
+
+        <section id="sources">
+          <p class="section-label">Citations</p>
+          <h2>Relevant sources</h2>
+          <ul class="citation-list">
+            <li>
+              Lee et al., “Deduplicating Training Data Makes Language Models Better.”
+              <a href="https://research.google/pubs/deduplicating-training-data-makes-language-models-better/"
+                >Google Research</a
+              >.
+            </li>
+            <li>
+              Broder, “On the Resemblance and Containment of Documents.”
+              <a href="https://www.researchgate.net/publication/262333747_On_the_Resemblance_and_Containment_of_Documents"
+                >DOI:10.1109/SEQUEN.1997.666900</a
+              >.
+            </li>
+            <li>
+              Järvelin and Kekäläinen on cumulative gain and nDCG-style evaluation.
+              <a href="https://www.researchgate.net/publication/220515689_Cumulated_Gain-Based_Evaluation_of_IR_Techniques"
+                >DOI:10.1145/582415.582418</a
+              >.
+            </li>
+            <li>
+              Reimers and Gurevych, “Sentence-BERT.”
+              <a href="https://huggingface.co/papers/1908.10084">arXiv:1908.10084</a>.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="proposal-footer">
+      <a href="./multilingual-pii-triage.html">Previous: PII triage</a>
+      <a href="./dataset-candidate-radar.html">Next: Dataset candidate radar</a>
+    </footer>
+  </body>
+</html>

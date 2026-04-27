@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multilingual PII Triage | IR Data Curation</title>
+    <meta
+      name="description"
+      content="A paper-ready Information Retrieval project proposal on high-recall multilingual PII triage for LLM training corpora."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="proposal-body">
+    <header class="proposal-header">
+      <nav class="proposal-nav" aria-label="Project navigation">
+        <a href="../">IR Data Curation</a>
+        <div class="proposal-nav-links">
+          <a href="./">All proposals</a>
+          <a href="../#scope">Scope</a>
+          <a href="../ir-data-curation-project-proposal.pdf">PDF</a>
+        </div>
+      </nav>
+
+      <div class="proposal-hero">
+        <div>
+          <p class="eyebrow">Proposal 01</p>
+          <h1>Multilingual PII triage as high-recall retrieval</h1>
+          <p class="lede">
+            Build a retrieval system that finds privacy-sensitive passages in multilingual training
+            corpora before they are released, masked, or used for pretraining.
+          </p>
+        </div>
+        <aside class="proposal-meta">
+          <div>
+            <span>Primary IR task</span>
+            <strong>High-recall candidate retrieval</strong>
+          </div>
+          <div>
+            <span>Best metric</span>
+            <strong>False negative rate, recall@k, precision@k</strong>
+          </div>
+          <div>
+            <span>Likely data</span>
+            <strong>Propella annotations, FineWeb-2/HPLT samples, student labels</strong>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="proposal-main">
+      <nav class="proposal-toc" aria-label="Page sections">
+        <a href="#motivation">Motivation</a>
+        <a href="#question">Research question</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#deliverable">Deliverables</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <article class="proposal-content">
+        <section id="motivation">
+          <p class="section-label">Motivation</p>
+          <h2>Privacy filtering is not just entity recognition</h2>
+          <p>
+            LLM training corpora can contain emails, phone numbers, names, addresses, workplace
+            clues, school names, account numbers and contextual information that makes a person
+            identifiable. Many PII pipelines focus on explicit entities, but multilingual web data
+            creates harder cases: mixed languages, local identifier formats, inflected names,
+            culturally specific addresses, and passages that are sensitive because of context rather
+            than a single obvious string.
+          </p>
+          <p>
+            The project treats PII handling as a recall-first IR problem. The system does not need
+            to perfectly anonymize text by itself. Its job is to retrieve the passages most likely
+            to need masking or review, so that sensitive material is less likely to slip through.
+          </p>
+        </section>
+
+        <section id="question">
+          <p class="section-label">Research question</p>
+          <h2>Can retrieval improve multilingual privacy triage?</h2>
+          <p class="research-question">
+            Can a hybrid system combining regex, NER, BM25 and multilingual embeddings retrieve
+            privacy-sensitive passages with higher recall than rule/NER detection alone?
+          </p>
+          <h3>Hypothesis</h3>
+          <p>
+            Embedding and lexical retrieval over known risky examples will recover implicit or
+            contextual PII cases that rule-based detectors miss, while rules remain strongest for
+            explicit identifiers such as emails, phone numbers and account-like strings.
+          </p>
+        </section>
+
+        <section id="data">
+          <p class="section-label">Data plan</p>
+          <h2>Use public samples and a small judged privacy set</h2>
+          <ul>
+            <li>
+              Start from public multilingual web samples such as FineWeb-2, HPLT samples, or other
+              accessible corpus extracts.
+            </li>
+            <li>
+              Use `openeurollm/propella-annotations` where possible, because it includes
+              multilingual document annotations and a `pii_presence` field.
+            </li>
+            <li>
+              Create a small manual evaluation set of 300-800 passages across 3-5 languages.
+            </li>
+            <li>
+              Include both explicit PII and contextual privacy risk, for example passages mentioning
+              a person together with a school, rare workplace, medical condition, or local event.
+            </li>
+          </ul>
+        </section>
+
+        <section id="method">
+          <p class="section-label">Method</p>
+          <h2>Compare rule-based detection with retrieval-based triage</h2>
+          <div class="method-grid">
+            <div>
+              <h3>Baselines</h3>
+              <p>
+                Implement regexes and an off-the-shelf PII recognizer such as Presidio. Report what
+                entity types it catches and which languages it supports well.
+              </p>
+            </div>
+            <div>
+              <h3>Lexical retrieval</h3>
+              <p>
+                Build a BM25 index over passages and retrieve examples similar to known risky
+                passages or PII pattern descriptions.
+              </p>
+            </div>
+            <div>
+              <h3>Dense retrieval</h3>
+              <p>
+                Embed passages using a multilingual sentence/document embedding model and retrieve
+                nearest neighbors to judged risky examples.
+              </p>
+            </div>
+            <div>
+              <h3>Hybrid triage</h3>
+              <p>
+                Combine rule hits, BM25 scores, embedding similarity and optional metadata into a
+                ranked review queue.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="evaluation">
+          <p class="section-label">Evaluation</p>
+          <h2>Optimize for what must not be missed</h2>
+          <ul>
+            <li>Recall@k for sensitive passages.</li>
+            <li>False negative rate, reported by language and PII type.</li>
+            <li>Precision@k to estimate human review burden.</li>
+            <li>Comparison of rule-only, BM25-only, embedding-only and hybrid systems.</li>
+            <li>Error analysis for implicit PII, non-English identifiers and mixed-language text.</li>
+          </ul>
+        </section>
+
+        <section id="deliverable">
+          <p class="section-label">Expected contribution</p>
+          <h2>A reusable privacy-risk retrieval benchmark</h2>
+          <p>
+            The final paper should deliver a small multilingual PII-risk benchmark, an evaluated
+            retrieval pipeline, and practical recommendations for when to use rules, NER, lexical
+            retrieval and embeddings. A strong result is not just a higher score; it is a clear map
+            of which privacy risks remain hard.
+          </p>
+        </section>
+
+        <section id="sources">
+          <p class="section-label">Citations</p>
+          <h2>Relevant sources</h2>
+          <ul class="citation-list">
+            <li>
+              OpenEuroLLM goals: transparent models, accessible datasets, and enrichment/anonymization
+              pipelines. <a href="https://openeurollm.eu/">OpenEuroLLM</a>.
+            </li>
+            <li>
+              Microsoft Presidio: PII detection, anonymization, rules, NER and context-aware
+              recognizers. <a href="https://microsoft.github.io/presidio/">Presidio documentation</a>.
+            </li>
+            <li>
+              Propella annotations for LLM data curation, including PII-related document labels.
+              <a href="https://huggingface.co/datasets/openeurollm/propella-annotations"
+                >Hugging Face dataset</a
+              >.
+            </li>
+            <li>
+              Carlini et al. on training-data extraction and memorization risks.
+              <a href="https://arxiv.org/abs/2012.07805">arXiv:2012.07805</a>.
+            </li>
+            <li>
+              Nasr et al. on scalable extraction of training data from language models.
+              <a href="https://huggingface.co/papers/2311.17035">arXiv:2311.17035</a>.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="proposal-footer">
+      <a href="./">Back to all proposals</a>
+      <a href="./decontamination-audit.html">Next: Decontamination audit</a>
+    </footer>
+  </body>
+</html>

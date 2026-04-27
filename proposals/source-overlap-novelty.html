@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Source Overlap and Novelty | IR Data Curation</title>
+    <meta
+      name="description"
+      content="A paper-ready Information Retrieval project proposal on measuring overlap and novelty across web-derived LLM corpora."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="proposal-body">
+    <header class="proposal-header">
+      <nav class="proposal-nav" aria-label="Project navigation">
+        <a href="../">IR Data Curation</a>
+        <div class="proposal-nav-links">
+          <a href="./">All proposals</a>
+          <a href="../#scope">Scope</a>
+          <a href="../ir-data-curation-project-proposal.pdf">PDF</a>
+        </div>
+      </nav>
+
+      <div class="proposal-hero">
+        <div>
+          <p class="eyebrow">Proposal 04</p>
+          <h1>Source overlap and novelty mapping</h1>
+          <p class="lede">
+            Measure whether a candidate corpus adds genuinely new training material or mostly
+            repeats what is already present in other web-derived sources.
+          </p>
+        </div>
+        <aside class="proposal-meta">
+          <div>
+            <span>Primary IR task</span>
+            <strong>Near-duplicate and semantic overlap retrieval</strong>
+          </div>
+          <div>
+            <span>Best metric</span>
+            <strong>Pair precision/recall, cluster purity, novelty score</strong>
+          </div>
+          <div>
+            <span>Likely data</span>
+            <strong>HPLT, FineWeb-2, Nemotron-CC, DCLM, German Commons samples</strong>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="proposal-main">
+      <nav class="proposal-toc" aria-label="Page sections">
+        <a href="#motivation">Motivation</a>
+        <a href="#question">Research question</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#deliverable">Deliverables</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <article class="proposal-content">
+        <section id="motivation">
+          <p class="section-label">Motivation</p>
+          <h2>Another web corpus is not automatically new data</h2>
+          <p>
+            Many LLM corpora are derived from related web sources, especially Common Crawl. HPLT,
+            FineWeb, FineWeb-2, DCLM and Nemotron-CC all involve large-scale web extraction,
+            filtering and deduplication. When a project considers adding a new source, the practical
+            question is not only “is it high quality?” but also “does it contain information that is
+            not already in the mix?”
+          </p>
+          <p>
+            This project turns corpus novelty into a measurable IR task. Students estimate overlap
+            using URLs, domains, hashes, shingles, lexical retrieval and embeddings, then produce a
+            source-overlap matrix that can guide data selection.
+          </p>
+        </section>
+
+        <section id="question">
+          <p class="section-label">Research question</p>
+          <h2>How much new information does a candidate corpus add?</h2>
+          <p class="research-question">
+            How much lexical, URL/domain and semantic overlap exists between candidate web-derived
+            training corpora, and can we estimate corpus novelty cheaply enough to guide data
+            selection?
+          </p>
+          <h3>Hypothesis</h3>
+          <p>
+            URL/domain overlap and MinHash will detect large exact and near-exact duplication,
+            while embeddings will reveal additional topical or semantic redundancy that fingerprint
+            methods miss.
+          </p>
+        </section>
+
+        <section id="data">
+          <p class="section-label">Data plan</p>
+          <h2>Sample comparable slices from multiple sources</h2>
+          <ul>
+            <li>Use 10k-100k documents per source/language depending on compute budget.</li>
+            <li>Compare sources such as HPLT, FineWeb-2, Nemotron-CC samples, DCLM samples and German Commons where accessible.</li>
+            <li>Preserve metadata such as URL, domain, language, crawl source, date and dataset origin.</li>
+            <li>Use at least two languages if feasible, ideally one high-resource and one lower-resource European language.</li>
+          </ul>
+        </section>
+
+        <section id="method">
+          <p class="section-label">Method</p>
+          <h2>Measure overlap at several levels</h2>
+          <div class="method-grid">
+            <div>
+              <h3>URL and domain overlap</h3>
+              <p>
+                Estimate how much the sources draw from the same web locations and whether overlap
+                is concentrated in a few domains.
+              </p>
+            </div>
+            <div>
+              <h3>Hash and MinHash overlap</h3>
+              <p>
+                Detect exact and near-duplicate documents using content hashes, shingles, MinHash
+                and LSH.
+              </p>
+            </div>
+            <div>
+              <h3>Lexical retrieval overlap</h3>
+              <p>
+                Use BM25 nearest neighbors to find documents with substantial term-level similarity
+                even when hashes differ.
+              </p>
+            </div>
+            <div>
+              <h3>Semantic overlap</h3>
+              <p>
+                Use multilingual embeddings to detect documents that are semantically redundant
+                despite different wording.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="evaluation">
+          <p class="section-label">Evaluation</p>
+          <h2>Validate overlap estimates with judged pairs</h2>
+          <ul>
+            <li>Manually judge sampled candidate pairs as duplicate, near-duplicate, same topic, or unrelated.</li>
+            <li>Report pairwise precision/recall for duplicate and near-duplicate detection.</li>
+            <li>Report cluster purity for groups of overlapping documents.</li>
+            <li>Compare methods by runtime and threshold sensitivity.</li>
+            <li>Produce an overlap matrix and novelty score per dataset/language pair.</li>
+          </ul>
+        </section>
+
+        <section id="deliverable">
+          <p class="section-label">Expected contribution</p>
+          <h2>A source-selection tool, not just a duplicate detector</h2>
+          <p>
+            The final paper should show which sources add genuinely new material, which are mostly
+            redundant, and which overlap method is sufficient for a first-pass audit. The strongest
+            version will produce a reusable overlap-analysis script and a compact dashboard or table.
+          </p>
+        </section>
+
+        <section id="sources">
+          <p class="section-label">Citations</p>
+          <h2>Relevant sources</h2>
+          <ul class="citation-list">
+            <li>
+              HPLT multilingual dataset paper.
+              <a href="https://huggingface.co/papers/2403.14009">arXiv:2403.14009</a>.
+            </li>
+            <li>
+              FineWeb dataset paper.
+              <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/370df50ccfdf8bde18f8f9c2d9151bda-Abstract-Datasets_and_Benchmarks_Track.html"
+                >NeurIPS 2024</a
+              >.
+            </li>
+            <li>
+              FineWeb-2 multilingual dataset card and paper reference.
+              <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2">Hugging Face</a>.
+            </li>
+            <li>
+              DataComp-LM / DCLM as a controlled data-curation benchmark.
+              <a href="https://huggingface.co/papers/2406.11794">arXiv:2406.11794</a>.
+            </li>
+            <li>
+              Nemotron-CC curation pipeline.
+              <a href="https://research.nvidia.com/labs/adlr/Nemotron-CC/">NVIDIA Research</a>.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="proposal-footer">
+      <a href="./dataset-candidate-radar.html">Previous: Dataset candidate radar</a>
+      <a href="./quality-ranking.html">Next: Quality ranking</a>
+    </footer>
+  </body>
+</html>

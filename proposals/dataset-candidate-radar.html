@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dataset Candidate Radar | IR Data Curation</title>
+    <meta
+      name="description"
+      content="A paper-ready Information Retrieval project proposal on discovering and ranking candidate datasets for OpenEuroLLM."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="proposal-body">
+    <header class="proposal-header">
+      <nav class="proposal-nav" aria-label="Project navigation">
+        <a href="../">IR Data Curation</a>
+        <div class="proposal-nav-links">
+          <a href="./">All proposals</a>
+          <a href="../#scope">Scope</a>
+          <a href="../ir-data-curation-project-proposal.pdf">PDF</a>
+        </div>
+      </nav>
+
+      <div class="proposal-hero">
+        <div>
+          <p class="eyebrow">Proposal 03</p>
+          <h1>Dataset candidate radar for OpenEuroLLM</h1>
+          <p class="lede">
+            Build a search and ranking system that helps data curators find candidate corpora for
+            European-language LLM training before the costly processing begins.
+          </p>
+        </div>
+        <aside class="proposal-meta">
+          <div>
+            <span>Primary IR task</span>
+            <strong>Dataset search and evidence ranking</strong>
+          </div>
+          <div>
+            <span>Best metric</span>
+            <strong>nDCG@10, precision@10, coverage</strong>
+          </div>
+          <div>
+            <span>Likely data</span>
+            <strong>Dataset cards, catalogues, papers, Hugging Face metadata</strong>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="proposal-main">
+      <nav class="proposal-toc" aria-label="Page sections">
+        <a href="#motivation">Motivation</a>
+        <a href="#question">Research question</a>
+        <a href="#data">Data</a>
+        <a href="#method">Method</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#deliverable">Deliverables</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <article class="proposal-content">
+        <section id="motivation">
+          <p class="section-label">Motivation</p>
+          <h2>Finding usable training data is itself a search problem</h2>
+          <p>
+            OpenEuroLLM needs accessible datasets and benchmarks for EU official languages and
+            beyond. MultiSynt explicitly frames multilingual data scarcity as a bottleneck: many
+            European languages lack enough high-quality open pretraining data. Yet candidate
+            datasets are scattered across dataset hubs, papers, catalogues, repositories and
+            institutional archives.
+          </p>
+          <p>
+            A useful dataset discovery tool cannot just search names. It needs to retrieve and rank
+            evidence about language coverage, domain, license, provenance, size, access conditions,
+            quality signals and novelty relative to what is already in the training mix.
+          </p>
+        </section>
+
+        <section id="question">
+          <p class="section-label">Research question</p>
+          <h2>Can structured and semantic retrieval improve dataset discovery?</h2>
+          <p class="research-question">
+            Can an IR system over dataset metadata identify useful candidate corpora for
+            OpenEuroLLM-style multilingual pretraining more effectively than keyword search alone?
+          </p>
+          <h3>Hypothesis</h3>
+          <p>
+            Hybrid retrieval combining structured filters, BM25 and embeddings will improve
+            relevance and coverage for data-curation queries, especially for lower-resource
+            languages and domain-specific needs.
+          </p>
+        </section>
+
+        <section id="data">
+          <p class="section-label">Data plan</p>
+          <h2>Build a small but realistic dataset catalogue</h2>
+          <ul>
+            <li>Collect Hugging Face dataset cards and metadata for European-language datasets.</li>
+            <li>Add public OpenEuroLLM, HPLT, FineWeb-2, Nemotron-CC and DCLM-related metadata where relevant.</li>
+            <li>Normalize fields such as language, script, license, domain, size, source, date, access method and quality notes.</li>
+            <li>Create 20-40 realistic curator queries, for example “Swedish public administration data with clear license.”</li>
+            <li>Manually judge top results for a subset of queries.</li>
+          </ul>
+        </section>
+
+        <section id="method">
+          <p class="section-label">Method</p>
+          <h2>Rank datasets, not documents</h2>
+          <div class="method-grid">
+            <div>
+              <h3>Metadata schema</h3>
+              <p>
+                Define fields that matter to data selection: language, license, domain, provenance,
+                estimated size, access, update recency and evidence links.
+              </p>
+            </div>
+            <div>
+              <h3>Retrieval baselines</h3>
+              <p>
+                Compare keyword search, BM25 over dataset cards, metadata filtering and dense
+                retrieval over dataset descriptions.
+              </p>
+            </div>
+            <div>
+              <h3>Hybrid ranking</h3>
+              <p>
+                Combine text relevance with structured signals: exact language match, permissive
+                license, domain match, public availability and novelty cues.
+              </p>
+            </div>
+            <div>
+              <h3>Evidence display</h3>
+              <p>
+                For each ranked dataset, show why it was retrieved: matching fields, source link,
+                license evidence and missing metadata.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="evaluation">
+          <p class="section-label">Evaluation</p>
+          <h2>Judge whether a curator could act on the result</h2>
+          <ul>
+            <li>nDCG@10 and precision@10 over manually judged dataset rankings.</li>
+            <li>Coverage by language and domain.</li>
+            <li>Metadata completeness: how often crucial fields are missing?</li>
+            <li>Error analysis of false positives: wrong language, unclear license, weak provenance, inaccessible data.</li>
+            <li>Qualitative assessment of top-ranked candidate shortlists.</li>
+          </ul>
+        </section>
+
+        <section id="deliverable">
+          <p class="section-label">Expected contribution</p>
+          <h2>A dataset radar that produces auditable shortlists</h2>
+          <p>
+            The final paper should contribute a prototype index, a query set, judged rankings and
+            an analysis of what makes dataset discovery difficult. The strongest version would let a
+            curator ask for a language/domain/license combination and receive a ranked, evidence-rich
+            shortlist.
+          </p>
+        </section>
+
+        <section id="sources">
+          <p class="section-label">Citations</p>
+          <h2>Relevant sources</h2>
+          <ul class="citation-list">
+            <li>
+              OpenEuroLLM goals on extending available training datasets and benchmarks.
+              <a href="https://openeurollm.eu/">OpenEuroLLM</a>.
+            </li>
+            <li>
+              MultiSynt motivation around multilingual data scarcity.
+              <a href="https://openeurollm.eu/blog/multisynt-synthetic-training-data"
+                >OpenEuroLLM MultiSynt</a
+              >.
+            </li>
+            <li>
+              Robertson and Zaragoza on BM25 and probabilistic relevance.
+              <a href="https://www.researchgate.net/publication/220613776_The_Probabilistic_Relevance_Framework_BM25_and_Beyond"
+                >BM25 and Beyond</a
+              >.
+            </li>
+            <li>
+              BEIR as a model for heterogeneous IR evaluation.
+              <a href="https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html"
+                >Thakur et al., 2021</a
+              >.
+            </li>
+          </ul>
+        </section>
+      </article>
+    </main>
+
+    <footer class="proposal-footer">
+      <a href="./decontamination-audit.html">Previous: Decontamination audit</a>
+      <a href="./source-overlap-novelty.html">Next: Source overlap map</a>
+    </footer>
+  </body>
+</html>

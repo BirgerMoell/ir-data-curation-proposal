@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Project Proposals | IR for Multilingual LLM Data Curation</title>
+    <meta
+      name="description"
+      content="Six detailed Information Retrieval project proposals grounded in OpenEuroLLM WP3 training-data needs."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2312273b'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial' font-size='24' font-weight='700' fill='%23fffdf9'%3EIR%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="proposal-body">
+    <header class="proposal-header">
+      <nav class="proposal-nav" aria-label="Project navigation">
+        <a href="../">IR Data Curation</a>
+        <div class="proposal-nav-links">
+          <a href="../#scope">Scope</a>
+          <a href="../ir-data-curation-project-proposal.pdf">PDF</a>
+        </div>
+      </nav>
+
+      <div class="proposal-hero">
+        <div>
+          <p class="eyebrow">OpenEuroLLM WP3 project catalogue</p>
+          <h1>Six research projects for Information Retrieval students</h1>
+          <p class="lede">
+            Each project is written as a paper proposal with a research question, hypothesis,
+            dataset plan, method, evaluation design, deliverables and citations.
+          </p>
+        </div>
+        <aside class="proposal-meta" aria-label="Catalogue summary">
+          <div>
+            <span>Course fit</span>
+            <strong>4-week scientific paper project</strong>
+          </div>
+          <div>
+            <span>Theme</span>
+            <strong>Retrieval, ranking, filtering and auditing for LLM training data</strong>
+          </div>
+          <div>
+            <span>Best starting points</span>
+            <strong>PII triage, decontamination audit, source-overlap mapping</strong>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="proposal-index">
+      <div class="proposal-menu-head">
+        <p class="section-label">Detailed briefs</p>
+        <h2>Choose a project by the retrieval problem, not by the tool</h2>
+        <p>
+          The most useful projects produce a reusable retrieval asset: labels, an index, a
+          benchmark, a ranking recipe, an audit report, or a small tool that future OpenEuroLLM
+          data work can build on.
+        </p>
+      </div>
+
+      <div class="proposal-index-list" aria-label="Proposal pages">
+        <a href="./multilingual-pii-triage.html">
+          <span>01</span>
+          <strong>Multilingual PII triage as high-recall retrieval</strong>
+          <em>
+            Build a hybrid privacy-risk retriever for multilingual web text and evaluate false
+            negatives, review burden and per-language failure modes.
+          </em>
+        </a>
+        <a href="./decontamination-audit.html">
+          <span>02</span>
+          <strong>Decontamination audit for benchmarks and training data</strong>
+          <em>
+            Compare exact, fuzzy, lexical and embedding retrieval for detecting benchmark leakage,
+            paraphrased overlap and translated contamination.
+          </em>
+        </a>
+        <a href="./dataset-candidate-radar.html">
+          <span>03</span>
+          <strong>Dataset candidate radar for hunt-and-scavenge work</strong>
+          <em>
+            Search and rank candidate European-language corpora using metadata, licenses, language
+            coverage, domain fit, novelty and evidence.
+          </em>
+        </a>
+        <a href="./source-overlap-novelty.html">
+          <span>04</span>
+          <strong>Source overlap and novelty map</strong>
+          <em>
+            Estimate how much new information a candidate corpus adds beyond HPLT, DCLM,
+            Nemotron-CC, FineWeb and other web-derived sources.
+          </em>
+        </a>
+        <a href="./quality-ranking.html">
+          <span>05</span>
+          <strong>Training-data quality ranking with document annotations</strong>
+          <em>
+            Learn ranking functions over Propella/HPLT-style document annotations and test whether
+            quality signals predict useful training data.
+          </em>
+        </a>
+        <a href="./catalogue-search.html">
+          <span>06</span>
+          <strong>Training-data catalogue search across HPC systems</strong>
+          <em>
+            Build an operational IR layer over dataset paths, versions, licenses, tokenization,
+            PII status, decontamination status and sample locations.
+          </em>
+        </a>
+      </div>
+    </main>
+
+    <footer class="proposal-footer">
+      <span>Prepared for Information Retrieval course projects.</span>
+      <a href="../">Back to main proposal</a>
+    </footer>
+  </body>
+</html>
