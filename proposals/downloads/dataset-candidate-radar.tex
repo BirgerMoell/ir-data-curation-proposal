@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Dataset Candidate Radar for OpenEuroLLM},
+  pdfauthor={Information Retrieval course project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+
+\title{Dataset Candidate Radar for OpenEuroLLM}
+\author{Information Retrieval Project Proposal \\ Uppsala University / OpenEuroLLM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A dataset search engine for discovering and ranking candidate European-language corpora. This template is intended to be used as the starting point for a short scientific paper. Students should replace the scaffolded notes with their own related work, experimental design, results and analysis.
+\end{abstract}
+
+\section*{Project Goal}
+A prototype dataset radar, a query set, judged rankings and a practical analysis of what makes training-data discovery difficult.
+
+\section*{Research Question}
+\textbf{RQ:} Can an IR system over dataset metadata identify useful candidate corpora for OpenEuroLLM-style multilingual pretraining more effectively than keyword search alone?
+
+\textbf{Hypothesis:} Hybrid retrieval combining structured filters, BM25 and embeddings will improve relevance and coverage for data-curation queries, especially for lower-resource languages and domain-specific needs.
+
+\section*{Motivation}
+\begin{itemize}
+  \item OpenEuroLLM needs accessible datasets and benchmarks for EU official languages and beyond.
+  \item Candidate datasets are scattered across dataset hubs, catalogues, papers, repositories and institutional archives.
+  \item Dataset discovery requires evidence about language, license, domain, provenance, size, quality and access conditions.
+\end{itemize}
+
+\section*{Data Plan}
+\begin{itemize}
+  \item Hugging Face dataset cards and metadata for European-language datasets.
+  \item Public OpenEuroLLM, HPLT, FineWeb-2, Nemotron-CC and DCLM-related metadata where relevant.
+  \item A normalized schema with language, script, license, domain, size, source, date and access method.
+  \item A query set of 20--40 realistic curator needs.
+\end{itemize}
+
+\section*{Method}
+\begin{itemize}
+  \item Keyword search baseline.
+  \item BM25 over dataset descriptions and cards.
+  \item Embedding retrieval over dataset descriptions.
+  \item Hybrid ranking with structured filters and evidence fields.
+\end{itemize}
+
+\section*{Evaluation Plan}
+\begin{itemize}
+  \item nDCG@10 and precision@10 over judged dataset rankings.
+  \item Coverage by language and domain.
+  \item Metadata completeness analysis.
+  \item False-positive analysis: wrong language, unclear license, weak provenance, inaccessible data.
+\end{itemize}
+
+\section*{Expected Deliverables}
+\begin{itemize}
+  \item A short scientific paper with introduction, related work, method, evaluation, results, discussion and limitations.
+  \item Reproducible code or notebooks for the retrieval, ranking, filtering or auditing method.
+  \item A small evaluation set, query set, judgment file, metadata table, or benchmark artifact where appropriate.
+  \item Tables and figures reporting the main metrics and error analysis.
+  \item A clear recommendation for how this result could help OpenEuroLLM training-data curation.
+\end{itemize}
+
+\section*{Suggested Paper Structure}
+\subsection*{1. Introduction}
+Explain the OpenEuroLLM training-data problem and why it is an Information Retrieval problem. End with the research question and contributions.
+
+\subsection*{2. Related Work}
+Summarize the most relevant work on IR methods, LLM data curation, deduplication, privacy, dataset quality or metadata search. Use the sources below as starting points, then add more papers.
+
+\subsection*{3. Data}
+Describe the corpus, sampling strategy, languages, metadata, labels and limitations. Be explicit about what is public, what is sampled, and what is manually judged.
+
+\subsection*{4. Methods}
+Define the baselines and proposed system. Include enough detail for another group to reproduce indexing, retrieval, ranking, thresholds and hyperparameters.
+
+\subsection*{5. Evaluation}
+Define relevance judgments and metrics. Explain why the metrics match the project goal. For example, privacy triage should emphasize recall and false negatives, while ranking tasks should report nDCG and precision at k.
+
+\subsection*{6. Results}
+Report method comparisons in tables. Include per-language, per-source, or per-error-type breakdowns when possible.
+
+\subsection*{7. Error Analysis}
+Inspect false positives and false negatives. Explain what the method misses and what this means for a real training-data pipeline.
+
+\subsection*{8. Discussion and Limitations}
+Explain how the findings could be useful to OpenEuroLLM. Discuss scale, language coverage, label quality, privacy/compliance issues and reproducibility.
+
+\section*{Starter Sources}
+\begin{itemize}
+  \item OpenEuroLLM goals. \url{https://openeurollm.eu/}
+  \item OpenEuroLLM MultiSynt. \url{https://openeurollm.eu/blog/multisynt-synthetic-training-data}
+  \item Robertson and Zaragoza, BM25 and Beyond. \url{https://www.researchgate.net/publication/220613776_The_Probabilistic_Relevance_Framework_BM25_and_Beyond}
+  \item Thakur et al., BEIR. \url{https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html}
+\end{itemize}
+
+\end{document}

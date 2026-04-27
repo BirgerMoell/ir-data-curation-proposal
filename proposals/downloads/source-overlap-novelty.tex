@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Source Overlap and Novelty Mapping},
+  pdfauthor={Information Retrieval course project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+
+\title{Source Overlap and Novelty Mapping}
+\author{Information Retrieval Project Proposal \\ Uppsala University / OpenEuroLLM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A corpus-overlap study that estimates whether a candidate source adds genuinely new training material. This template is intended to be used as the starting point for a short scientific paper. Students should replace the scaffolded notes with their own related work, experimental design, results and analysis.
+\end{abstract}
+
+\section*{Project Goal}
+A source-overlap analysis tool and a paper that helps decide whether candidate corpora add new information or duplicate existing training data.
+
+\section*{Research Question}
+\textbf{RQ:} How much lexical, URL/domain and semantic overlap exists between candidate web-derived training corpora, and can we estimate corpus novelty cheaply enough to guide data selection?
+
+\textbf{Hypothesis:} URL/domain overlap and MinHash will detect large exact and near-exact duplication, while embeddings will reveal additional topical or semantic redundancy that fingerprint methods miss.
+
+\section*{Motivation}
+\begin{itemize}
+  \item Many LLM corpora are derived from related web sources, especially Common Crawl.
+  \item Adding another large corpus is only useful if it contributes new and useful material rather than repeating the existing mix.
+  \item This project turns source novelty into a measurable retrieval and clustering problem.
+\end{itemize}
+
+\section*{Data Plan}
+\begin{itemize}
+  \item Comparable samples from HPLT, FineWeb-2, Nemotron-CC, DCLM, German Commons or other accessible corpora.
+  \item 10k--100k documents per source/language depending on compute budget.
+  \item Metadata such as URL, domain, language, crawl source, date and dataset origin.
+  \item At least two languages if feasible.
+\end{itemize}
+
+\section*{Method}
+\begin{itemize}
+  \item URL and domain overlap.
+  \item Exact hashes and MinHash/LSH over shingles.
+  \item BM25 nearest-neighbor overlap.
+  \item Embedding nearest-neighbor overlap and cluster analysis.
+\end{itemize}
+
+\section*{Evaluation Plan}
+\begin{itemize}
+  \item Manual judgments of sampled overlap pairs.
+  \item Pairwise precision/recall for duplicate and near-duplicate detection.
+  \item Cluster purity.
+  \item Overlap matrices and novelty scores by source and language.
+\end{itemize}
+
+\section*{Expected Deliverables}
+\begin{itemize}
+  \item A short scientific paper with introduction, related work, method, evaluation, results, discussion and limitations.
+  \item Reproducible code or notebooks for the retrieval, ranking, filtering or auditing method.
+  \item A small evaluation set, query set, judgment file, metadata table, or benchmark artifact where appropriate.
+  \item Tables and figures reporting the main metrics and error analysis.
+  \item A clear recommendation for how this result could help OpenEuroLLM training-data curation.
+\end{itemize}
+
+\section*{Suggested Paper Structure}
+\subsection*{1. Introduction}
+Explain the OpenEuroLLM training-data problem and why it is an Information Retrieval problem. End with the research question and contributions.
+
+\subsection*{2. Related Work}
+Summarize the most relevant work on IR methods, LLM data curation, deduplication, privacy, dataset quality or metadata search. Use the sources below as starting points, then add more papers.
+
+\subsection*{3. Data}
+Describe the corpus, sampling strategy, languages, metadata, labels and limitations. Be explicit about what is public, what is sampled, and what is manually judged.
+
+\subsection*{4. Methods}
+Define the baselines and proposed system. Include enough detail for another group to reproduce indexing, retrieval, ranking, thresholds and hyperparameters.
+
+\subsection*{5. Evaluation}
+Define relevance judgments and metrics. Explain why the metrics match the project goal. For example, privacy triage should emphasize recall and false negatives, while ranking tasks should report nDCG and precision at k.
+
+\subsection*{6. Results}
+Report method comparisons in tables. Include per-language, per-source, or per-error-type breakdowns when possible.
+
+\subsection*{7. Error Analysis}
+Inspect false positives and false negatives. Explain what the method misses and what this means for a real training-data pipeline.
+
+\subsection*{8. Discussion and Limitations}
+Explain how the findings could be useful to OpenEuroLLM. Discuss scale, language coverage, label quality, privacy/compliance issues and reproducibility.
+
+\section*{Starter Sources}
+\begin{itemize}
+  \item HPLT multilingual dataset paper. \url{https://huggingface.co/papers/2403.14009}
+  \item FineWeb dataset paper. \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/370df50ccfdf8bde18f8f9c2d9151bda-Abstract-Datasets_and_Benchmarks_Track.html}
+  \item FineWeb-2 dataset. \url{https://huggingface.co/datasets/HuggingFaceFW/fineweb-2}
+  \item DataComp-LM / DCLM. \url{https://huggingface.co/papers/2406.11794}
+  \item Nemotron-CC. \url{https://research.nvidia.com/labs/adlr/Nemotron-CC/}
+\end{itemize}
+
+\end{document}

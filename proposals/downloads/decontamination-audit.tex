@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Decontamination Audit for Benchmarks and Training Data},
+  pdfauthor={Information Retrieval course project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+
+\title{Decontamination Audit for Benchmarks and Training Data}
+\author{Information Retrieval Project Proposal \\ Uppsala University / OpenEuroLLM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A benchmark-contamination audit that compares exact, fuzzy, lexical and semantic retrieval. This template is intended to be used as the starting point for a short scientific paper. Students should replace the scaffolded notes with their own related work, experimental design, results and analysis.
+\end{abstract}
+
+\section*{Project Goal}
+A practical decontamination audit recipe that recommends which methods to run first, how to set thresholds, and where manual review remains necessary.
+
+\section*{Research Question}
+\textbf{RQ:} Which combination of exact, fuzzy, lexical and semantic retrieval methods best detects benchmark contamination in multilingual training data under exact, partial, paraphrased and translated overlap?
+
+\textbf{Hypothesis:} Exact substring and MinHash methods will dominate literal and partial overlap, while dense multilingual retrieval will recover more paraphrased or translated overlap at the cost of lower precision and greater review burden.
+
+\section*{Motivation}
+\begin{itemize}
+  \item LLM benchmark scores can be inflated if examples, answers, or close variants appear in the training corpus.
+  \item Contamination can be exact, partial, paraphrased, translated, or template-derived.
+  \item The project frames decontamination as an IR problem: benchmark examples are queries and training documents are ranked candidates.
+\end{itemize}
+
+\section*{Data Plan}
+\begin{itemize}
+  \item One or more open benchmark sets relevant to multilingual evaluation.
+  \item A public or mock training corpus sampled from FineWeb-2, HPLT, DCLM-style data or another accessible source.
+  \item Controlled injected contaminations: exact, truncated, paraphrased and translated variants.
+  \item A manually judged set of naturally discovered candidate matches if time allows.
+\end{itemize}
+
+\section*{Method}
+\begin{itemize}
+  \item Exact and substring matching for literal overlap.
+  \item MinHash/LSH over shingles for near-duplicate retrieval.
+  \item BM25 retrieval using benchmark items as queries.
+  \item Multilingual embeddings for paraphrased or translated overlap.
+\end{itemize}
+
+\section*{Evaluation Plan}
+\begin{itemize}
+  \item Recall@k for known injected contaminations.
+  \item Precision@k for manually judged candidate matches.
+  \item nDCG@k with graded contamination labels.
+  \item Runtime, memory, index size and threshold sensitivity.
+\end{itemize}
+
+\section*{Expected Deliverables}
+\begin{itemize}
+  \item A short scientific paper with introduction, related work, method, evaluation, results, discussion and limitations.
+  \item Reproducible code or notebooks for the retrieval, ranking, filtering or auditing method.
+  \item A small evaluation set, query set, judgment file, metadata table, or benchmark artifact where appropriate.
+  \item Tables and figures reporting the main metrics and error analysis.
+  \item A clear recommendation for how this result could help OpenEuroLLM training-data curation.
+\end{itemize}
+
+\section*{Suggested Paper Structure}
+\subsection*{1. Introduction}
+Explain the OpenEuroLLM training-data problem and why it is an Information Retrieval problem. End with the research question and contributions.
+
+\subsection*{2. Related Work}
+Summarize the most relevant work on IR methods, LLM data curation, deduplication, privacy, dataset quality or metadata search. Use the sources below as starting points, then add more papers.
+
+\subsection*{3. Data}
+Describe the corpus, sampling strategy, languages, metadata, labels and limitations. Be explicit about what is public, what is sampled, and what is manually judged.
+
+\subsection*{4. Methods}
+Define the baselines and proposed system. Include enough detail for another group to reproduce indexing, retrieval, ranking, thresholds and hyperparameters.
+
+\subsection*{5. Evaluation}
+Define relevance judgments and metrics. Explain why the metrics match the project goal. For example, privacy triage should emphasize recall and false negatives, while ranking tasks should report nDCG and precision at k.
+
+\subsection*{6. Results}
+Report method comparisons in tables. Include per-language, per-source, or per-error-type breakdowns when possible.
+
+\subsection*{7. Error Analysis}
+Inspect false positives and false negatives. Explain what the method misses and what this means for a real training-data pipeline.
+
+\subsection*{8. Discussion and Limitations}
+Explain how the findings could be useful to OpenEuroLLM. Discuss scale, language coverage, label quality, privacy/compliance issues and reproducibility.
+
+\section*{Starter Sources}
+\begin{itemize}
+  \item Lee et al., Deduplicating Training Data Makes Language Models Better. \url{https://research.google/pubs/deduplicating-training-data-makes-language-models-better/}
+  \item Broder, On the Resemblance and Containment of Documents. \url{https://www.researchgate.net/publication/262333747_On_the_Resemblance_and_Containment_of_Documents}
+  \item Jarvelin and Kekalainen, Cumulated Gain-Based Evaluation. \url{https://www.researchgate.net/publication/220515689_Cumulated_Gain-Based_Evaluation_of_IR_Techniques}
+  \item Reimers and Gurevych, Sentence-BERT. \url{https://huggingface.co/papers/1908.10084}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Training-Data Quality Ranking with Document Annotations},
+  pdfauthor={Information Retrieval course project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+
+\title{Training-Data Quality Ranking with Document Annotations}
+\author{Information Retrieval Project Proposal \\ Uppsala University / OpenEuroLLM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A learning-to-rank study over multilingual document-quality annotations for LLM data curation. This template is intended to be used as the starting point for a short scientific paper. Students should replace the scaffolded notes with their own related work, experimental design, results and analysis.
+\end{abstract}
+
+\section*{Project Goal}
+A data-quality ranking recipe that identifies which document-level signals are useful enough for multilingual curation pipelines.
+
+\section*{Research Question}
+\textbf{RQ:} Which document-level signals best predict high-quality or useful training documents in multilingual web corpora, and do those signals generalize across languages?
+
+\textbf{Hypothesis:} A learned ranker using content quality, information density, educational value, safety, language confidence and redundancy features will outperform simple heuristic filters.
+
+\section*{Motivation}
+\begin{itemize}
+  \item Data curation choices strongly affect LLM performance and compute efficiency.
+  \item OpenEuroLLM needs practical methods for ranking and selecting multilingual training documents before expensive training.
+  \item Propella annotations provide document-level labels that can be turned into ranking features.
+\end{itemize}
+
+\section*{Data Plan}
+\begin{itemize}
+  \item openeurollm/propella-annotations as the primary annotation source.
+  \item Corresponding corpus samples from FineWeb-2, FinePDFs, HPLT samples or Nemotron-CC samples where accessible.
+  \item A smaller human-judged set rating whether documents should be kept, downweighted, or removed.
+  \item At least two languages to test transfer.
+\end{itemize}
+
+\section*{Method}
+\begin{itemize}
+  \item Feature extraction from Propella labels and metadata.
+  \item Heuristic ranking baselines.
+  \item Logistic regression, gradient-boosted models or learning-to-rank methods.
+  \item Optional embedding features for redundancy, topic and document-neighborhood quality.
+\end{itemize}
+
+\section*{Evaluation Plan}
+\begin{itemize}
+  \item nDCG@k against human quality judgments.
+  \item Precision@k for documents recommended to keep.
+  \item Agreement and disagreement with Propella labels.
+  \item Cross-language robustness and feature ablations.
+\end{itemize}
+
+\section*{Expected Deliverables}
+\begin{itemize}
+  \item A short scientific paper with introduction, related work, method, evaluation, results, discussion and limitations.
+  \item Reproducible code or notebooks for the retrieval, ranking, filtering or auditing method.
+  \item A small evaluation set, query set, judgment file, metadata table, or benchmark artifact where appropriate.
+  \item Tables and figures reporting the main metrics and error analysis.
+  \item A clear recommendation for how this result could help OpenEuroLLM training-data curation.
+\end{itemize}
+
+\section*{Suggested Paper Structure}
+\subsection*{1. Introduction}
+Explain the OpenEuroLLM training-data problem and why it is an Information Retrieval problem. End with the research question and contributions.
+
+\subsection*{2. Related Work}
+Summarize the most relevant work on IR methods, LLM data curation, deduplication, privacy, dataset quality or metadata search. Use the sources below as starting points, then add more papers.
+
+\subsection*{3. Data}
+Describe the corpus, sampling strategy, languages, metadata, labels and limitations. Be explicit about what is public, what is sampled, and what is manually judged.
+
+\subsection*{4. Methods}
+Define the baselines and proposed system. Include enough detail for another group to reproduce indexing, retrieval, ranking, thresholds and hyperparameters.
+
+\subsection*{5. Evaluation}
+Define relevance judgments and metrics. Explain why the metrics match the project goal. For example, privacy triage should emphasize recall and false negatives, while ranking tasks should report nDCG and precision at k.
+
+\subsection*{6. Results}
+Report method comparisons in tables. Include per-language, per-source, or per-error-type breakdowns when possible.
+
+\subsection*{7. Error Analysis}
+Inspect false positives and false negatives. Explain what the method misses and what this means for a real training-data pipeline.
+
+\subsection*{8. Discussion and Limitations}
+Explain how the findings could be useful to OpenEuroLLM. Discuss scale, language coverage, label quality, privacy/compliance issues and reproducibility.
+
+\section*{Starter Sources}
+\begin{itemize}
+  \item Propella annotations. \url{https://huggingface.co/datasets/openeurollm/propella-annotations}
+  \item DataComp-LM / DCLM. \url{https://huggingface.co/papers/2406.11794}
+  \item FineWeb dataset paper. \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/370df50ccfdf8bde18f8f9c2d9151bda-Abstract-Datasets_and_Benchmarks_Track.html}
+  \item OpenEuroLLM HPLT reference models. \url{https://openeurollm.eu/blog/hplt-oellm-38-reference-models}
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Training-Data Catalogue Search Across HPC Systems},
+  pdfauthor={Information Retrieval course project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+
+\title{Training-Data Catalogue Search Across HPC Systems}
+\author{Information Retrieval Project Proposal \\ Uppsala University / OpenEuroLLM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An operational search layer over dataset paths, versions, languages, licenses and processing status. This template is intended to be used as the starting point for a short scientific paper. Students should replace the scaffolded notes with their own related work, experimental design, results and analysis.
+\end{abstract}
+
+\section*{Project Goal}
+A metadata schema, search prototype, query set and evaluation showing how data operations can become a retrievable asset.
+
+\section*{Research Question}
+\textbf{RQ:} Can a lightweight catalogue search system reduce ambiguity and duplicated work in distributed training-data operations?
+
+\textbf{Hypothesis:} A hybrid search system with structured fields, BM25 and optional semantic retrieval will answer operational dataset questions more reliably than manual search over spreadsheets, repository pages and chat logs.
+
+\section*{Motivation}
+\begin{itemize}
+  \item Training-data operations require knowing where datasets live, which versions exist, and which processing steps are complete.
+  \item Metadata about tokenization, PII status, decontamination status, checksums and samples can be scattered across tools and conversations.
+  \item This project treats operational metadata as a searchable corpus.
+\end{itemize}
+
+\section*{Data Plan}
+\begin{itemize}
+  \item Public catalogue entries where available.
+  \item Mock or anonymized HPC records for paths, dataset versions and processing status.
+  \item Fields for language, script, license, tokenization, PII status, decontamination status, checksums and sample locations.
+  \item A realistic operational query set.
+\end{itemize}
+
+\section*{Method}
+\begin{itemize}
+  \item Schema design for training-data operations metadata.
+  \item Structured filtering over exact fields.
+  \item BM25 over names, notes, descriptions and logs.
+  \item Optional embedding retrieval for fuzzy operational queries.
+\end{itemize}
+
+\section*{Evaluation Plan}
+\begin{itemize}
+  \item Query success rate.
+  \item nDCG@10 over ranked metadata records.
+  \item Time-to-answer compared with browsing static records.
+  \item Error analysis for missing metadata, stale paths, ambiguous names and duplicate records.
+\end{itemize}
+
+\section*{Expected Deliverables}
+\begin{itemize}
+  \item A short scientific paper with introduction, related work, method, evaluation, results, discussion and limitations.
+  \item Reproducible code or notebooks for the retrieval, ranking, filtering or auditing method.
+  \item A small evaluation set, query set, judgment file, metadata table, or benchmark artifact where appropriate.
+  \item Tables and figures reporting the main metrics and error analysis.
+  \item A clear recommendation for how this result could help OpenEuroLLM training-data curation.
+\end{itemize}
+
+\section*{Suggested Paper Structure}
+\subsection*{1. Introduction}
+Explain the OpenEuroLLM training-data problem and why it is an Information Retrieval problem. End with the research question and contributions.
+
+\subsection*{2. Related Work}
+Summarize the most relevant work on IR methods, LLM data curation, deduplication, privacy, dataset quality or metadata search. Use the sources below as starting points, then add more papers.
+
+\subsection*{3. Data}
+Describe the corpus, sampling strategy, languages, metadata, labels and limitations. Be explicit about what is public, what is sampled, and what is manually judged.
+
+\subsection*{4. Methods}
+Define the baselines and proposed system. Include enough detail for another group to reproduce indexing, retrieval, ranking, thresholds and hyperparameters.
+
+\subsection*{5. Evaluation}
+Define relevance judgments and metrics. Explain why the metrics match the project goal. For example, privacy triage should emphasize recall and false negatives, while ranking tasks should report nDCG and precision at k.
+
+\subsection*{6. Results}
+Report method comparisons in tables. Include per-language, per-source, or per-error-type breakdowns when possible.
+
+\subsection*{7. Error Analysis}
+Inspect false positives and false negatives. Explain what the method misses and what this means for a real training-data pipeline.
+
+\subsection*{8. Discussion and Limitations}
+Explain how the findings could be useful to OpenEuroLLM. Discuss scale, language coverage, label quality, privacy/compliance issues and reproducibility.
+
+\section*{Starter Sources}
+\begin{itemize}
+  \item OpenEuroLLM goals. \url{https://openeurollm.eu/}
+  \item HPLT dataset page. \url{https://hplt-project.org/datasets/v1.2}
+  \item Faiss documentation. \url{https://faiss.ai/}
+  \item Robertson and Zaragoza, BM25 and Beyond. \url{https://www.researchgate.net/publication/220613776_The_Probabilistic_Relevance_Framework_BM25_and_Beyond}
+\end{itemize}
+
+\end{document}

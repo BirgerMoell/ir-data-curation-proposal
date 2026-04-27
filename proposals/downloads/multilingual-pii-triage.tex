@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={Multilingual PII Triage as High-Recall Retrieval},
+  pdfauthor={Information Retrieval course project}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+
+\title{Multilingual PII Triage as High-Recall Retrieval}
+\author{Information Retrieval Project Proposal \\ Uppsala University / OpenEuroLLM}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recall-first retrieval system for privacy-sensitive passages in multilingual LLM training corpora. This template is intended to be used as the starting point for a short scientific paper. Students should replace the scaffolded notes with their own related work, experimental design, results and analysis.
+\end{abstract}
+
+\section*{Project Goal}
+A small multilingual PII-risk retrieval benchmark, an evaluated triage pipeline, and practical guidance on where rules, NER, lexical retrieval and embeddings succeed or fail.
+
+\section*{Research Question}
+\textbf{RQ:} Can a hybrid system combining regex, NER, BM25 and multilingual embeddings retrieve privacy-sensitive passages with higher recall than rule/NER detection alone?
+
+\textbf{Hypothesis:} Embedding and lexical retrieval over known risky examples will recover implicit or contextual PII cases that rule-based detectors miss, while rules remain strongest for explicit identifiers such as emails, phone numbers and account-like strings.
+
+\section*{Motivation}
+\begin{itemize}
+  \item LLM training corpora can contain names, emails, phone numbers, addresses, workplace clues, school names, account numbers and contextual information that makes a person identifiable.
+  \item Multilingual data makes privacy detection harder because identifier formats, naming conventions, address forms and context clues vary by language and country.
+  \item The project treats PII handling as high-recall triage: retrieve passages likely to need masking or human review before training data is released or used.
+\end{itemize}
+
+\section*{Data Plan}
+\begin{itemize}
+  \item Public multilingual web samples such as FineWeb-2, HPLT samples, or other accessible corpus extracts.
+  \item openeurollm/propella-annotations where possible, especially the pii\_presence field.
+  \item A manually judged evaluation set of 300--800 passages across 3--5 languages.
+  \item Optional synthetic privacy-risk examples for rare entity types or difficult contextual cases.
+\end{itemize}
+
+\section*{Method}
+\begin{itemize}
+  \item Regex and off-the-shelf PII recognizers as rule-based baselines.
+  \item BM25 retrieval over passages and known privacy-risk examples.
+  \item Multilingual sentence/document embeddings for semantic retrieval.
+  \item A hybrid ranked review queue combining rules, lexical scores, embedding similarity and metadata.
+\end{itemize}
+
+\section*{Evaluation Plan}
+\begin{itemize}
+  \item Recall@k for sensitive passages.
+  \item False negative rate, reported by language and PII type.
+  \item Precision@k to estimate human review burden.
+  \item Error analysis for implicit PII, local identifiers and mixed-language text.
+\end{itemize}
+
+\section*{Expected Deliverables}
+\begin{itemize}
+  \item A short scientific paper with introduction, related work, method, evaluation, results, discussion and limitations.
+  \item Reproducible code or notebooks for the retrieval, ranking, filtering or auditing method.
+  \item A small evaluation set, query set, judgment file, metadata table, or benchmark artifact where appropriate.
+  \item Tables and figures reporting the main metrics and error analysis.
+  \item A clear recommendation for how this result could help OpenEuroLLM training-data curation.
+\end{itemize}
+
+\section*{Suggested Paper Structure}
+\subsection*{1. Introduction}
+Explain the OpenEuroLLM training-data problem and why it is an Information Retrieval problem. End with the research question and contributions.
+
+\subsection*{2. Related Work}
+Summarize the most relevant work on IR methods, LLM data curation, deduplication, privacy, dataset quality or metadata search. Use the sources below as starting points, then add more papers.
+
+\subsection*{3. Data}
+Describe the corpus, sampling strategy, languages, metadata, labels and limitations. Be explicit about what is public, what is sampled, and what is manually judged.
+
+\subsection*{4. Methods}
+Define the baselines and proposed system. Include enough detail for another group to reproduce indexing, retrieval, ranking, thresholds and hyperparameters.
+
+\subsection*{5. Evaluation}
+Define relevance judgments and metrics. Explain why the metrics match the project goal. For example, privacy triage should emphasize recall and false negatives, while ranking tasks should report nDCG and precision at k.
+
+\subsection*{6. Results}
+Report method comparisons in tables. Include per-language, per-source, or per-error-type breakdowns when possible.
+
+\subsection*{7. Error Analysis}
+Inspect false positives and false negatives. Explain what the method misses and what this means for a real training-data pipeline.
+
+\subsection*{8. Discussion and Limitations}
+Explain how the findings could be useful to OpenEuroLLM. Discuss scale, language coverage, label quality, privacy/compliance issues and reproducibility.
+
+\section*{Starter Sources}
+\begin{itemize}
+  \item OpenEuroLLM goals. \url{https://openeurollm.eu/}
+  \item Microsoft Presidio documentation. \url{https://microsoft.github.io/presidio/}
+  \item Propella annotations. \url{https://huggingface.co/datasets/openeurollm/propella-annotations}
+  \item Carlini et al., Extracting Training Data from Large Language Models. \url{https://arxiv.org/abs/2012.07805}
+  \item Nasr et al., Scalable Extraction of Training Data. \url{https://huggingface.co/papers/2311.17035}
+\end{itemize}
+
+\end{document}
